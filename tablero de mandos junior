@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Pro – Junior Media</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Header -->
+<header class="bg-red-700 text-white p-4 shadow flex justify-between items-center">
+  <div>
+    <h1 class="text-2xl font-bold">🚀 Sistema Pro – Junior Media</h1>
+    <p class="text-sm">Centro de Control Digital</p>
+  </div>
+  <div id="fecha" class="text-sm"></div>
+</header>
+
+<!-- Main -->
+<main class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+<!-- Objetivos -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">🎯 Objetivos</h2>
+  <input id="seguidores" class="border p-1 w-full mb-1" placeholder="Seguidores">
+  <input id="vistas" class="border p-1 w-full mb-1" placeholder="Vistas">
+  <input id="ingresos" class="border p-1 w-full mb-1" placeholder="Ingresos ($)">
+  <button onclick="guardarObjetivos()" class="bg-red-600 text-white px-3 py-1 rounded w-full">Guardar</button>
+</section>
+
+<!-- Rutina -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">🕒 Rutina Diaria</h2>
+  <ul class="text-sm space-y-1">
+    <li>☀️ Mañana: Noticias + Ideas</li>
+    <li>🌤️ Tarde: Guiones + Edición</li>
+    <li>🌙 Noche: Programar + Métricas</li>
+  </ul>
+</section>
+
+<!-- Noticias X -->
+<section class="bg-white rounded-2xl shadow p-4 col-span-1 md:col-span-2 lg:col-span-3">
+  <h2 class="text-xl font-semibold mb-2">📰 Noticias en X (Últimas 3 publicaciones)</h2>
+  <p class="text-sm mb-2">Mira solo los 3 tweets más recientes. Copia y pégalos en el generador.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Junior -->
+    <div class="border rounded-xl p-2">
+      <h3 class="font-semibold text-sm mb-1">@juniorclubsa</h3>
+      <a class="twitter-timeline" data-height="260" data-tweet-limit="3" href="https://twitter.com/juniorclubsa">Tweets de Junior</a>
+    </div>
+
+    <!-- WinSports -->
+    <div class="border rounded-xl p-2">
+      <h3 class="font-semibold text-sm mb-1">@winsportstv</h3>
+      <a class="twitter-timeline" data-height="260" data-tweet-limit="3" href="https://twitter.com/winsportstv">Tweets de WinSports</a>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <p class="text-xs text-gray-600">Tip: cada panel muestra máximo 3 publicaciones recientes.</p>
+  </div>
+</section>
+
+<!-- Generador IA -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">🤖 Generador IA (Gratis)</h2>
+  <textarea id="tema" class="w-full border rounded p-2 text-sm" rows="3" placeholder="Tema del video..."></textarea>
+  <button onclick="crearPrompt()" class="mt-2 bg-red-600 text-white px-3 py-1 rounded w-full">Crear Prompt</button>
+  <textarea id="resultado" class="w-full border rounded p-2 text-sm mt-2" rows="6" placeholder="Prompt listo para pegar en ChatGPT..."></textarea>
+  <a href="https://chat.openai.com" target="_blank" class="block mt-2 text-center bg-gray-800 text-white py-1 rounded">Abrir ChatGPT</a>
+</section>
+
+<!-- Banco Ideas -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">💡 Banco de Ideas</h2>
+  <input id="idea" class="border p-1 w-full mb-2" placeholder="Nueva idea">
+  <button onclick="agregarIdea()" class="bg-red-600 text-white px-3 py-1 rounded w-full">Agregar</button>
+  <ul id="listaIdeas" class="text-sm mt-2 space-y-1"></ul>
+</section>
+
+<!-- Pipeline -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">⚙️ Pipeline</h2>
+  <select id="estado" class="border p-1 w-full mb-2">
+    <option>Idea</option>
+    <option>Guión</option>
+    <option>Edición</option>
+    <option>Publicado</option>
+  </select>
+  <button onclick="guardarEstado()" class="bg-red-600 text-white px-3 py-1 rounded w-full">Guardar Estado</button>
+  <p id="estadoActual" class="text-sm mt-2"></p>
+</section>
+
+<!-- Ingresos -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">💰 Panel Ingresos</h2>
+  <input id="nuevoIngreso" class="border p-1 w-full mb-2" placeholder="Monto">
+  <button onclick="agregarIngreso()" class="bg-red-600 text-white px-3 py-1 rounded w-full">Registrar</button>
+  <p id="totalIngresos" class="text-sm mt-2 font-semibold"></p>
+</section>
+
+<!-- Calendario -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">📅 Calendario</h2>
+  <input id="evento" class="border p-1 w-full mb-2" placeholder="Evento">
+  <input id="fechaEvento" type="date" class="border p-1 w-full mb-2">
+  <button onclick="agregarEvento()" class="bg-red-600 text-white px-3 py-1 rounded w-full">Guardar</button>
+  <ul id="listaEventos" class="text-sm mt-2"></ul>
+</section>
+
+<!-- Checklist -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">✅ Checklist</h2>
+  <div class="text-sm space-y-1">
+    <label><input type="checkbox"> Noticias</label><br>
+    <label><input type="checkbox"> Guiones</label><br>
+    <label><input type="checkbox"> Edición</label><br>
+    <label><input type="checkbox"> Publicar</label><br>
+    <label><input type="checkbox"> Métricas</label>
+  </div>
+</section>
+
+<!-- Motivación -->
+<section class="bg-white rounded-2xl shadow p-4">
+  <h2 class="text-xl font-semibold mb-2">🔥 Disciplina</h2>
+  <p class="text-sm">“Publica todos los días. El algoritmo premia la constancia.”</p>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white text-center p-3 text-sm">
+  Junior Media System © 2026
+</footer>
+
+<script>
+// Fecha
+const hoy = new Date();
+document.getElementById("fecha").innerText = hoy.toLocaleDateString();
+
+// Objetivos
+function guardarObjetivos(){
+  localStorage.setItem("seguidores", seguidores.value);
+  localStorage.setItem("vistas", vistas.value);
+  localStorage.setItem("ingresos", ingresos.value);
+}
+
+// Cargar
+seguidores.value = localStorage.getItem("seguidores")||"";
+vistas.value = localStorage.getItem("vistas")||"";
+ingresos.value = localStorage.getItem("ingresos")||"";
+
+// Generador Gratis (Prompt)
+function crearPrompt(){
+  let t = tema.value;
+  if(!t) return;
+  resultado.value = `Actúa como periodista deportivo en Barranquilla. Crea un guión atractivo de 60-90 segundos sobre: ${t}. Incluye: intro impactante, dato clave, opinión, cierre con CTA.`;
+}
+
+// Ideas
+let ideas = JSON.parse(localStorage.getItem("ideas")||"[]");
+
+function renderIdeas(){
+  listaIdeas.innerHTML="";
+  ideas.forEach(i=>{
+    let li=document.createElement("li");
+    li.textContent="• "+i;
+    listaIdeas.appendChild(li);
+  });
+}
+
+function agregarIdea(){
+  if(idea.value){
+    ideas.push(idea.value);
+    localStorage.setItem("ideas",JSON.stringify(ideas));
+    idea.value="";
+    renderIdeas();
+  }
+}
+renderIdeas();
+
+// Pipeline
+function guardarEstado(){
+  localStorage.setItem("estado",estado.value);
+  estadoActual.innerText="Actual: "+estado.value;
+}
+
+let est=localStorage.getItem("estado");
+if(est) estadoActual.innerText="Actual: "+est;
+
+// Ingresos
+let total = Number(localStorage.getItem("total")||0);
+
+document.getElementById("totalIngresos").innerText="Total: $"+total;
+
+function agregarIngreso(){
+  let v = Number(nuevoIngreso.value);
+  if(v>0){
+    total+=v;
+    localStorage.setItem("total",total);
+    totalIngresos.innerText="Total: $"+total;
+    nuevoIngreso.value="";
+  }
+}
+
+// Eventos
+let eventos = JSON.parse(localStorage.getItem("eventos")||"[]");
+
+function renderEventos(){
+  listaEventos.innerHTML="";
+  eventos.forEach(e=>{
+    let li=document.createElement("li");
+    li.textContent = e.fecha+" - "+e.texto;
+    listaEventos.appendChild(li);
+  });
+}
+
+function agregarEvento(){
+  if(evento.value && fechaEvento.value){
+    eventos.push({texto:evento.value,fecha:fechaEvento.value});
+    localStorage.setItem("eventos",JSON.stringify(eventos));
+    evento.value="";
+    fechaEvento.value="";
+    renderEventos();
+  }
+}
+renderEventos();
+</script>
+
+</body>
+</html>
